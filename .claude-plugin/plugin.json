@@ -1,6 +1,6 @@
 {
   "name": "waypoint",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Automatic session checkpoints and progress tracking for multi-session projects.",
   "author": {
     "name": "Larah Armstrong"
@@ -9,6 +9,16 @@
   "license": "MIT",
   "keywords": ["progress-tracking", "session-continuity", "checkpoints", "multi-session"],
   "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ${CLAUDE_PLUGIN_ROOT}/hooks/session-start.sh"
+          }
+        ]
+      }
+    ],
     "Stop": [
       {
         "hooks": [
